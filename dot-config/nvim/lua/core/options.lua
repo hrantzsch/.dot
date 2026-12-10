@@ -6,7 +6,7 @@ vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 vim.o.scrolloff = 3
 vim.o.wrap = false
-vim.o.linebreak = true      -- only wrap at chars in 'breakat'
+vim.o.linebreak = true -- only wrap at chars in 'breakat'
 
 vim.o.mouse = "a"
 
@@ -14,22 +14,22 @@ vim.o.winborder = [[single]]
 
 vim.o.cursorline = true
 
-vim.o.number = true         -- enable line number
+vim.o.number = true      -- enable line number
 
-vim.o.signcolumn = "yes"    -- always show sign column
+vim.o.signcolumn = "yes" -- always show sign column
 
-vim.o.pumheight = 10        -- max height of completion menu
+vim.o.pumheight = 10     -- max height of completion menu
 
-vim.o.list = true           -- use special characters to represent things like tabs or trailing spaces
-vim.opt.listchars = {       -- show tabs and trailing spaces
-    tab = "▏ ",
-    trail = "·",
-    extends = "»",
-    precedes = "«",
+vim.o.list = true        -- use special characters to represent things like tabs or trailing spaces
+vim.opt.listchars = {    -- show tabs and trailing spaces
+  tab = "▏ ",
+  trail = "·",
+  extends = "»",
+  precedes = "«",
 }
 
-vim.o.confirm = true     -- show dialog for unsaved file(s) before quit
-vim.o.updatetime = 200   -- save swap file with 200ms debouncing
+vim.o.confirm = true   -- show dialog for unsaved file(s) before quit
+vim.o.updatetime = 200 -- save swap file with 200ms debouncing
 
 vim.o.ignorecase = true
 vim.o.smartcase = true
@@ -50,7 +50,7 @@ vim.g.maplocalleader = vim.keycode(",")
 vim.cmd.iabbrev("<expr> ddate strftime('%Y-%m-%d')")
 -- a mapping rather than an abbreviation, so it expands without a trailing trigger character
 vim.keymap.set("c", "%%", function()
-    return vim.fn.getcmdtype() == ":" and vim.fn.expand("%:h") .. "/" or "%%"
+  return vim.fn.getcmdtype() == ":" and vim.fn.expand("%:h") .. "/" or "%%"
 end, { expr = true })
 
 -- default statusline plus filetype and encoding before the ruler

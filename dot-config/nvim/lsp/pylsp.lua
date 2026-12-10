@@ -14,8 +14,8 @@ return {
         -- 3rd party plugins
         -- manually run :PylspInstall pylsp-mypy pyls-isort python-lsp-ruff
         -- TODO: make sure pyproject.toml takes precedence
-        mypy = { enabled = true, strict = true, },     -- https://github.com/python-lsp/pylsp-mypy
-        ruff = { enabled = true, },                    -- https://github.com/python-lsp/python-lsp-ruff
+        mypy = { enabled = true, strict = true, }, -- https://github.com/python-lsp/pylsp-mypy
+        ruff = { enabled = true, },                -- https://github.com/python-lsp/python-lsp-ruff
       },
       signature = { formatter = "ruff" },
     },

@@ -73,6 +73,7 @@ local function goto_sibling(dir)
 end
 
 function M.next() goto_sibling("next") end
+
 function M.prev() goto_sibling("prev") end
 
 return M

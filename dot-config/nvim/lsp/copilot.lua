@@ -1,16 +1,11 @@
--- filetypes Copilot never sees (the server doesn't attach, so no content is sent)
-local excluded = {
-  text = true, yaml = true, markdown = true, help = true,
-  gitcommit = true, gitrebase = true,
-}
-
 ---@type vim.lsp.Config
 return {
   cmd = { "copilot-language-server", "--stdio" },
-  root_dir = function(bufnr, on_dir)
-    if excluded[vim.bo[bufnr].filetype] then return end
-    on_dir(vim.fs.root(bufnr, ".git") or vim.fn.getcwd())
-  end,
+  -- allowlist: the server only attaches (and only sees content) for these filetypes
+  filetypes = { "lua", "python", "clojure" },
+  -- only inside git repos, so the workspace is never $HOME or some random cwd
+  root_markers = { ".git" },
+  workspace_required = true,
   init_options = {
     editorInfo = { name = "Neovim", version = tostring(vim.version()) },
     editorPluginInfo = { name = "Neovim", version = tostring(vim.version()) },

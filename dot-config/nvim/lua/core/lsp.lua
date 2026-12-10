@@ -28,15 +28,15 @@ end
 
 local map = vim.keymap.set
 
-map("n", "<leader>f", vim.lsp.buf.format, { desc = "Format" })
+map("n", "<leader>f",  vim.lsp.buf.format,                      { desc = "Format" })
 map("n", "<leader>lS", "<cmd>FzfLua lsp_workspace_symbols<cr>", { desc = "Workspace Symbols" })
 map("n", "<leader>ld", "<cmd>FzfLua diagnostics_workspace<cr>", { desc = "Diagnostics" })
-map("n", "<leader>lq", "<cmd>FzfLua quickfix<cr>", { desc = "Quickfix" })
-map("n", "<leader>lt", toggle_virtual_text, { desc = "Toggle Virtual Text" })
-map("n", "<leader>lu", "<cmd>FzfLua lsp_references<cr>", { desc = "References" })
+map("n", "<leader>lq", "<cmd>FzfLua quickfix<cr>",              { desc = "Quickfix" })
+map("n", "<leader>lt", toggle_virtual_text,                     { desc = "Toggle Virtual Text" })
+map("n", "<leader>lu", "<cmd>FzfLua lsp_references<cr>",        { desc = "References" })
 
 map("i", "<tab>", function()
   if not vim.lsp.inline_completion.get() then return "<tab>" end
 end, { expr = true, desc = "Accept Copilot suggestion" })
-map("i", "<c-.>", function() vim.lsp.inline_completion.select({ count = 1 }) end, { desc = "Next Copilot suggestion" })
+map("i", "<c-.>", function() vim.lsp.inline_completion.select({ count = 1 }) end,  { desc = "Next Copilot suggestion" })
 map("i", "<c-,>", function() vim.lsp.inline_completion.select({ count = -1 }) end, { desc = "Prev Copilot suggestion" })

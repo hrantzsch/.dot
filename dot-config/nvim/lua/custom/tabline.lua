@@ -16,9 +16,9 @@ function M.render()
     if name == "" then name = "[No Name]" end
     local label = picking and ("%#TabLineSel#" .. labels:sub(i, i) .. " ") or ""
     s = s .. "%" .. b .. "@v:lua.require'custom.tabline'.click@"
-      .. (b == cur and "%#TabLineSel#" or "%#TabLine#") .. " " .. label
-      .. (b == cur and "%#TabLineSel#" or "%#TabLine#")
-      .. name:gsub("%%", "%%%%") .. (vim.bo[b].modified and " +" or "") .. " %T"
+        .. (b == cur and "%#TabLineSel#" or "%#TabLine#") .. " " .. label
+        .. (b == cur and "%#TabLineSel#" or "%#TabLine#")
+        .. name:gsub("%%", "%%%%") .. (vim.bo[b].modified and " +" or "") .. " %T"
   end
   s = s .. "%#TabLineFill#%="
   local ntabs = vim.fn.tabpagenr("$")
