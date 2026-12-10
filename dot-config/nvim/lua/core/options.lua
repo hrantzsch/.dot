@@ -53,3 +53,9 @@ vim.o.spelllang = "en_us,de"
 
 vim.g.mapleader = vim.keycode("<space>")
 vim.g.maplocalleader = vim.keycode(",")
+
+vim.cmd.iabbrev("<expr> ddate strftime('%Y-%m-%d')")
+-- a mapping rather than an abbreviation, so it expands without a trailing trigger character
+vim.keymap.set("c", "%%", function()
+    return vim.fn.getcmdtype() == ":" and vim.fn.expand("%:h") .. "/" or "%%"
+end, { expr = true })

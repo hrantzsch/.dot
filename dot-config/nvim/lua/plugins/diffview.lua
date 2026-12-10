@@ -6,10 +6,10 @@ return {
   cmd = { "DiffviewOpen", "DiffviewToggle", "DiffviewFileHistory", "DiffviewDiffFiles", "DiffviewLog" },
   keys = {
     { "<leader>gv", "<cmd>DiffviewToggle<cr>",           desc = "Diffview Toggle" },
+    { "<leader>gg", "<cmd>DiffviewOpen HEAD^<cr>",       desc = "Diff vs HEAD^" },
     { "<leader>gf", "<cmd>DiffviewFileHistory %<cr>",    desc = "File History" },
     { "<leader>gF", "<cmd>DiffviewFileHistory<cr>",      desc = "Repo History" },
     { "<leader>gf", ":DiffviewFileHistory<cr>",          desc = "History of Selection", mode = "v" },
-    { "<leader>g^", "<cmd>DiffviewOpen HEAD^<cr>",       desc = "Diff vs HEAD^" },
   },
   opts = {
     enhanced_diff_hl = true,      -- distinguish changed text from changed lines
