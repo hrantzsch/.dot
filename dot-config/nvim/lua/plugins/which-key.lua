@@ -9,6 +9,11 @@ local function toggle_lsp()
   end
 end
 
+local function toggle_virtual_text()
+  local vt = vim.diagnostic.config().virtual_text
+  vim.diagnostic.config({ virtual_text = not vt })
+end
+
 local function toggle_wrap()
   vim.o.wrap = not vim.o.wrap
 end
@@ -59,7 +64,8 @@ local normal_maps = {
   { "<leader>ll", "<cmd>lua vim.diagnostic.open_float()<cr>",         desc = "Line Diagnostics" },
   { "<leader>lq", "<cmd>FzfLua quickfix<cr>",                         desc = "Quickfix" },
   { "<leader>lr", "<cmd>lua vim.lsp.buf.rename()<cr>",                desc = "Rename" },
-  { "<leader>lt", toggle_lsp,                                         desc = "Toggle LSP" },
+  { "<leader>lt", toggle_virtual_text,                                desc = "Toggle Virtual Text" },
+  { "<leader>lT", toggle_lsp,                                         desc = "Toggle LSP" },
   { "<leader>lu", "<cmd>FzfLua lsp_references<cr>",                   desc = "References" },
 
   { "<leader>p", toggle_prose_mode,               desc = "Toggle Prose Mode" },

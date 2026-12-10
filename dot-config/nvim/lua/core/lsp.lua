@@ -1,9 +1,9 @@
 vim.diagnostic.config({
-  virtual_text = true,
+  virtual_text = false,
   virtual_lines = false,
   severity_sort = true,
   jump = {
-    float = true,
+    on_jump = function() vim.diagnostic.open_float({ focus = false }) end,
     severity = vim.diagnostic.severity.ERROR,
   },
   float = { source = "always" },
