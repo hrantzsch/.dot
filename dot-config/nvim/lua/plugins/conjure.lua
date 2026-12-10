@@ -3,8 +3,7 @@ return {
     "Olical/conjure",
     version = "*",
     ft = { "clojure", "fennel", "lua", "python" },
-    lazy = true,
-    config = function()
+    init = function()
       vim.g["conjure#mapping#doc_word"] = { "<LocalLeader>k" }
       vim.g["conjure#log#hud#width"] = 0.8
       vim.g["conjure#log#hud#height"] = 0.4

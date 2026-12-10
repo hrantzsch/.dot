@@ -1,7 +1,8 @@
 return {
   'ibhagwan/fzf-lua',
-  dependencies = { 'nvim-tree/nvim-web-devicons' },
+  dependencies = { 'nvim-mini/mini.icons' },
   opts = {
+    defaults = { file_icons = "mini" },
     winopts = {
       height = 0.85,
       width = 0.80,

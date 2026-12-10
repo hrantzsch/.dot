@@ -1,6 +1,7 @@
 return {
   "rose-pine/neovim",
   name = "rose-pine",
+  version = "*",
   opts = {
     variant = "auto",
     disable_background = true,

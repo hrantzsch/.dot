@@ -1,5 +1,6 @@
 return {
   'lewis6991/gitsigns.nvim',
+  version = "*",
   opts = { current_line_blame_opts = { delay = 50 }, },
   keys = {
     { "<leader>gb", "<cmd>Gitsigns blame<cr>",                                desc = "Blame" },
@@ -13,8 +14,7 @@ return {
     { "<leader>gr", "<cmd>Gitsigns reset_hunk<cr>",                           desc = "Reset Hunk" },
     { "<leader>gS", "<cmd>Gitsigns stage_buffer<cr>",                         desc = "Stage Buffer" },
     { "<leader>gs", "<cmd>Gitsigns stage_hunk<cr>",                           desc = "Stage Hunk" },
-    { "<leader>gu", "<cmd>Gitsigns undo_stage_hunk<cr>",                      desc = "Undo Stage Hunk" },
-    { "[c",         "<cmd>Gitsigns prev_hunk<cr>",                            desc = "Prev Hunk" },
-    { "]c",         "<cmd>Gitsigns next_hunk<cr>",                            desc = "Next Hunk" },
+    { "[c",         "<cmd>Gitsigns nav_hunk prev<cr>",                        desc = "Prev Hunk" },
+    { "]c",         "<cmd>Gitsigns nav_hunk next<cr>",                        desc = "Next Hunk" },
   }
 }
