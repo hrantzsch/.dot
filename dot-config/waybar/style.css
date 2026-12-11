@@ -1,213 +1,151 @@
 @import "./rose-pine-dawn.css";
 
 * {
-    /* `otf-font-awesome` is required to be installed for icons */
     font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 14px;
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
 }
 
 window#waybar {
-    background-color: @iris;
-    color: @surface; /* text color*/
-    transition-property: background-color;
-    transition-duration: .5s;
+    background-color: @base;
+    color: @text;
+    border-bottom: 1px solid @highlightLow;
 }
 
-window#waybar.hidden {
-    opacity: 0.2;
+tooltip {
+    background-color: @surface;
+    border: 1px solid @highlightMed;
+}
+
+tooltip label {
+    color: @text;
+    padding: 2px 4px;
 }
 
 button {
-    box-shadow: inset 0 -3px transparent;
-    border: none;
-    border-radius: 0;
+    transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
 }
 
-button:hover {
-    background: inherit;
-    box-shadow: inset 0 -3px @surface;
-}
+/* Workspaces */
 
-#workspaces button {
-    padding: 0 5px;
-    background-color: transparent;
-    color: @surface;
-}
-
-#workspaces button:hover {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-#workspaces button.focused {
-    background-color: #64727D;
-    box-shadow: inset 0 -3px #ffffff;
-}
-
-#workspaces button.urgent {
-    background-color: #eb4d4b;
-}
-
-#mode {
-    background-color: #64727D;
-    box-shadow: inset 0 -3px #ffffff;
-}
-
-#clock,
-#battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
-#network,
-#pulseaudio,
-#wireplumber,
-#custom-media,
-#tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#power-profiles-daemon,
-#custom-lock,
-#custom-suspend,
-#custom-reboot,
-#custom-power,
-#custom-quit,
-#custom-timetracking,
-#mpd {
-    padding: 0 10px;
-    color: #ffffff;
-}
-
-#taskbar {
-  padding: 0;
-  margin: 0;
-}
-
-#taskbar button {
-  padding: 0 5px;
-  background-color: transparent;
-  color: #ffffff;
-  min-height: 24px;
-}
-
-#window,
 #workspaces {
     margin: 0 4px;
 }
 
-/* If workspaces is the leftmost module, omit left margin */
-.modules-left > widget:first-child > #workspaces {
-    margin-left: 0;
+#workspaces button {
+    padding: 0 4px;
+    background: transparent;
+    color: @muted;
 }
 
-/* If workspaces is the rightmost module, omit right margin */
-.modules-right > widget:last-child > #workspaces {
-    margin-right: 0;
+#workspaces button:hover {
+    background: transparent;
+    color: @subtle;
 }
 
-#battery {
-    color: @base;
-    background-color: @iris;
-}
-
-#battery.charging, #battery.plugged {
+#workspaces button.active,
+#workspaces button.focused {
     color: @iris;
-    background-color: @base;
+}
+
+#workspaces button.urgent {
+    color: @love;
+}
+
+/* Taskbar */
+
+#taskbar button {
+    padding: 0 6px;
+    background: transparent;
+    color: @subtle;
+}
+
+#taskbar button:hover {
+    background-color: @highlightLow;
+}
+
+#taskbar button.active {
+    background-color: @surface;
+    box-shadow: inset 0 -2px @iris;
+}
+
+/* Modules */
+
+#clock,
+#custom-timetracking,
+#disk,
+#memory,
+#pulseaudio,
+#backlight,
+#tray,
+#network,
+#battery {
+    padding: 0 10px;
+}
+
+#clock {
+    color: @text;
+    font-weight: bold;
+}
+
+#disk,
+#memory,
+#pulseaudio,
+#backlight,
+#tray,
+#network,
+#battery,
+#group-power {
+    background-color: @surface;
+    color: @subtle;
+    border-left: 1px solid @base;
+}
+
+#custom-timetracking {
+    color: @iris;
+}
+
+#pulseaudio:hover {
+    background-color: @overlay;
+    color: @text;
+}
+
+#pulseaudio.muted {
+    color: @muted;
+}
+
+#network.disconnected {
+    color: @love;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @foam;
+}
+
+#battery.warning:not(.charging) {
+    color: @gold;
 }
 
 @keyframes blink {
     to {
-        background-color: #ffffff;
-        color: #000000;
+        background-color: @surface;
+        color: @love;
     }
 }
 
-/* Using steps() instead of linear as a timing function to limit cpu usage */
 #battery.critical:not(.charging) {
     background-color: @love;
-    color: #ffffff;
+    color: @base;
     animation-name: blink;
     animation-duration: 0.5s;
     animation-timing-function: steps(12);
     animation-iteration-count: infinite;
     animation-direction: alternate;
-}
-
-#power-profiles-daemon {
-    padding-right: 15px;
-}
-
-#power-profiles-daemon.performance {
-    background-color: @love;
-    color: @text;
-}
-
-#power-profiles-daemon.balanced {
-    background-color: @foam;
-    color: @text;
-}
-
-#power-profiles-daemon.power-saver {
-    background-color: @pine;
-    color: @base;
-}
-
-label:focus {
-    background-color: @surface;
-}
-
-#cpu {
-    background-color: @pine;
-    color: @base;
-}
-
-#memory {
-    background-color: @iris;
-    color: @base;
-}
-
-#disk {
-    background-color: @iris;
-    color: @base;
-}
-
-#backlight {
-    background-color: @gold;
-    color: @text;
-}
-
-#network {
-    background-color: @foam;
-    color: @text;
-}
-#network.disconnected {
-    background-color: @love;
-    color: @text;
-}
-
-#pulseaudio {
-    background-color: @gold;
-    color: @text;
-}
-#pulseaudio.muted {
-    background-color: @muted;
-    color: @subtle;
-}
-#pulseaudio:hover {
-    background-color: @rose;
-}
-
-#temperature {
-    background-color: @gold;
-}
-
-#temperature.critical {
-    background-color: @love;
-}
-
-#tray {
-    background-color: @iris;
 }
 
 #tray > .passive {
@@ -216,46 +154,30 @@ label:focus {
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
-    background-color: #eb4d4b;
+    background-color: @love;
 }
 
-#idle_inhibitor {
-    background-color: #2d3436;
+/* Power drawer */
+
+#group-power {
+    padding: 0 4px;
 }
 
-#idle_inhibitor.activated {
-    background-color: #ecf0f1;
-    color: #2d3436;
+#custom-power,
+#custom-lock,
+#custom-quit,
+#custom-suspend,
+#custom-reboot {
+    padding: 0 6px;
+    color: @subtle;
 }
 
-#language {
-    background: #00b093;
-    color: #740864;
-    padding: 0 5px;
-    margin: 0 5px;
-    min-width: 16px;
-}
+#custom-power:hover  { color: @love; }
+#custom-lock:hover   { color: @foam; }
+#custom-quit:hover   { color: @gold; }
+#custom-suspend:hover { color: @iris; }
+#custom-reboot:hover { color: @rose; }
 
-#keyboard-state {
-    background: #97e1ad;
-    color: #000000;
-    padding: 0 0px;
-    margin: 0 5px;
-    min-width: 16px;
-}
-
-#keyboard-state > label {
-    padding: 0 5px;
-}
-
-#keyboard-state > label.locked {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-#scratchpad {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-#scratchpad.empty {
-  background-color: transparent;
+label:focus {
+    background-color: @highlightMed;
 }
